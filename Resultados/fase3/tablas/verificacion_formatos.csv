@@ -1,0 +1,8 @@
+formato,comparado_con,dif_máxima,allclose_1e-4,misma_clase
+.pth (PyTorch),modelo en memoria,0.0e+00,True,1.0
+.keras (Keras),PyTorch,5.3e-06,True,1.0
+".onnx (prueba, lote 1)",PyTorch,2.2e-06,True,1.0
+".onnx (prueba, lote 4)",PyTorch,7.2e-06,True,1.0
+".onnx (aleatoria, lote 1)",PyTorch,2.1e-06,True,1.0
+".onnx (aleatoria, lote 4)",PyTorch,2.1e-06,True,1.0
+.onnx (las 85 de prueba),PyTorch,1.7e-05,True,1.0

@@ -1,0 +1,6 @@
+dispositivo,precisión,lote,ms_por_imagen,imágenes_por_s
+GPU Tesla T4,FP32,1,2.42,413.0
+GPU Tesla T4,FP16,1,2.74,365.0
+GPU Tesla T4,FP32,32,0.81,1242.0
+GPU Tesla T4,FP16,32,0.4,2483.0
+CPU (2 núcleos),FP32,1,64.52,15.0

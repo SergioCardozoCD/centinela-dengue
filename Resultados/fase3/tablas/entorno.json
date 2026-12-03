@@ -1,0 +1,12 @@
+{
+ "fecha": "2026-12-02T21:33",
+ "gpu": "Tesla T4",
+ "vram_total_mb": 14913,
+ "capacidad_computo": "7.5",
+ "precision_mixta": "float16",
+ "nucleos_cpu": 2,
+ "ram_gb": 12.7,
+ "python": "3.13.16",
+ "torch": "2.14.1+cu130",
+ "torchvision": "0.29.1+cu130"
+}

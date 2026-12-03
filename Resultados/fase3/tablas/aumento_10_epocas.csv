@@ -1,0 +1,4 @@
+configuración,exactitud_val_ep10,f1_macro_val_ep10,exactitud_bal_val_ep10,mejor_f1_macro_val,brecha_pérdida_ep10
+Sin aumento,0.795,0.442,0.429,0.497,1.923
+Con aumento,0.518,0.411,0.546,0.568,1.041
+Con aumento + CutMix,0.313,0.299,0.48,0.546,0.234

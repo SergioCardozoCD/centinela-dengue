@@ -1,0 +1,4 @@
+modo,parámetros_entrenables,épocas,mejor_época,mejor_f1_macro_val,exactitud_bal_val,segundos_por_época
+fe,1539,19,11,0.521,0.518,0.54
+ft4,8395267,11,3,0.496,0.456,0.57
+todo,11178051,14,6,0.58,0.532,0.77
