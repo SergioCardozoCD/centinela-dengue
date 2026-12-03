@@ -1,5 +1,0 @@
-pipeline,datos_época_1_s,datos_s,gpu_s,época_s,max_s,suma_s,imágenes_por_s
-PyTorch · base,5.03,3.44,0.57,2.57,3.44,4.01,148.8
-PyTorch · optimizado,1.87,1.4,0.57,1.12,1.4,1.96,341.6
-tf.data · base,2.04,2.37,0.57,2.39,2.37,2.93,160.5
-tf.data · optimizado,1.88,2.59,0.57,1.57,2.59,3.16,243.3

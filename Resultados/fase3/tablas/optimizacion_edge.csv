@@ -1,6 +1,6 @@
-versión,tamaño_mb,latencia_ms,f1_macro_prueba,exactitud_prueba,misma_clase_que_original
-PyTorch FP32 (.pth),42.7,53.0,0.583,0.812,100%
-ONNX Runtime FP32 (.onnx),42.7,61.0,0.583,0.812,100%
-LiteRT FP32,42.6,46.4,0.583,0.812,100%
-LiteRT INT8 · rango dinámico (pesos),10.7,51.7,0.572,0.8,99%
-LiteRT INT8 · completa (pesos y activaciones),10.8,65.8,0.538,0.8,99%
+versión,motor,tamaño_mb,latencia_mediana_ms,latencia_ric_ms,medidas,f1_macro,exactitud,recall_brote,recall_riesgo,misma_clase_que_original
+PyTorch FP32 (.pth) · referencia,PyTorch,42.7,55.4,54.3–57.6,170,0.509,0.776,0.455,0.333,100%
+ONNX Runtime FP32 (.onnx) · referencia,ONNX Runtime,42.7,35.8,35.0–36.8,170,0.509,0.776,0.455,0.333,100%
+Antes · LiteRT FP32,LiteRT,42.6,49.8,48.3–71.2,170,0.509,0.776,0.455,0.333,100%
+Después · LiteRT INT8 rango dinámico,LiteRT,10.7,55.5,54.0–65.9,170,0.52,0.788,0.455,0.333,99%
+Después · LiteRT INT8 completa,LiteRT,10.8,61.0,59.3–69.3,170,0.509,0.776,0.455,0.333,98%
