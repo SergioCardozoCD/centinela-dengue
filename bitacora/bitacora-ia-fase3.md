@@ -36,7 +36,7 @@ Quienes firman declaran también que **comprenden, verificaron y pueden defender
 
 | Integrante | Firma | Fecha |
 | --- | --- | --- |
-| Sergio Alexander Cardozo Ovadia | Carozo Sergio | 2 / 12 / 2026 |
+| Sergio Alexander Cardozo Ovadia | Cardozo Sergio | 2 / 12 / 2026 |
 | Cesar Augusto Coy Velandia | Cesar Coy | 2 / 12 / 2026 |
 
 ### Retroalimentación de la Fase 2 atendida en esta fase
