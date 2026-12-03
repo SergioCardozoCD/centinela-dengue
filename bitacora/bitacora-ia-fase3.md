@@ -10,7 +10,7 @@ Continúa las bitácoras de la Fase 1 (`bitacora/bitacora-ia.md`, entradas E-1 a
 | **Proyecto** | Centinela del Dengue: alerta temprana de brotes por municipio en Colombia |
 | **Fase** | Fase 3 · «De Colab al Cafetal»: pipeline, GPU y despliegue |
 | **Primer identificador de esta fase** | E-24 |
-| **Cuaderno** | `centinela_fase3.ipynb` (corrida definitiva del 2 de diciembre, 41 celdas de código y texto) |
+| **Cuaderno** | `centinela_fase3.ipynb` (corrida definitiva del 3 de diciembre con «Reiniciar y ejecutar todo», 42 celdas) y `auditoria_E37_vram.ipynb` (reproducción de la auditoría) |
 | **Fecha de entrega** | 2026-12-04 |
 
 ## 2. Declaración de uso de IA
@@ -23,7 +23,7 @@ Quienes firman declaran que durante esta fase usaron las siguientes herramientas
 
 **Trabajo del equipo.** El equipo dirigió cada paso y no aceptó ninguna salida de la IA sin ejecutarla y revisarla:
 
-- **Ejecución:** Sergio ejecutó el cuaderno completo en Colab con GPU T4 tres veces: la primera corrida, el 1 de diciembre por la tarde; la segunda, esa misma noche; y la definitiva, el 2 de diciembre. Reportó cada error con su registro completo, subió las salidas y los `.zip` de resultados y aplicó cada corrección.
+- **Ejecución:** Sergio ejecutó el cuaderno completo en Colab con GPU T4 cuatro veces: dos el 1 de diciembre (tarde y noche), una el 2 y la definitiva el 3, con «Reiniciar y ejecutar todo». También ejecutó el cuaderno de la auditoría. Reportó cada error con su registro completo, subió las salidas y los `.zip` de resultados y aplicó cada corrección.
 - **Trabajo conjunto:** los dos integrantes trabajaron juntos en todas las etapas: plan, cuaderno, revisión de resultados, bitácora, informe y video. Las consultas se hicieron en el chat de Claude de Sergio; en E-35 escribió Cesar directamente.
 - **Revisión y detección de fallos:** Cesar revisó el código que entregó la IA antes de cada ejecución y los resultados de Colab.
   - Detectó, antes de que fallara, el error de la función de entrenamiento que rompía la reanudación desde un checkpoint (E-29).
@@ -45,7 +45,7 @@ Quienes firman declaran también que **comprenden, verificaron y pueden defender
 | --- | --- | --- |
 | No se midió la velocidad de inferencia | Se mide en GPU (lote 1 y 32, FP32 y FP16), en CPU y en cada formato exportado | Celdas 14 y 19 |
 | Un fenómeno registrado quedó sin explicar | Cada fenómeno tiene su lectura, incluidos los inesperados: tf.data optimizado que no acelera, INT8 que no acelera en x86 y F1 de prueba que cambia entre corridas | Lecturas de las celdas 6, 11, 14 y 19 |
-| Sesgos de diseño sin nombrar | Se declaran donde aparecen: regla del aumento, una sola semilla, prueba evaluada en tres corridas y latencia en CPU compartida | Celdas 9, 12, 14 y 19 |
+| Sesgos de diseño sin nombrar | Se declaran donde aparecen: regla del aumento, una sola semilla, la misma prueba de la Fase 2, mediciones ruidosas en una CPU compartida y la reproducción de la auditoría que no mostró el fallo | Celdas 6, 9, 11, 12, 14 y 19 |
 | Al cliente le faltó la persistencia junto al pronóstico | Cada respuesta de la API trae la persistencia, el umbral y una advertencia con el error conocido | Celdas 20 y 21 (E-34) |
 | La bitácora solo registraba a un integrante | Las entradas registran quién consultó, quién ejecutó y quién detectó cada fallo | Esta bitácora (E-29, E-35) |
 | Figuras del informe rehechas fuera del cuaderno | Las 8 figuras se guardan desde el cuaderno en `figuras/` | Celdas 6, 7, 9, 10, 13, 14, 19 y 22 |
@@ -80,7 +80,9 @@ Nunca microdatos de SIVIGILA ni registros individuales; la serie semanal no est�
 | E-35 | 2026-12-01 | Enlace de descarga de los pesos de la Fase 2 | Modificada | **Cesar detectó el enlace defectuoso** y consultó a la IA | Celda 21 |
 | E-36 | 2026-12-01 | Variable repetida y figura recortada | Modificada | Subió los archivos, aplicó la corrección y descargó el `.zip` correcto | Celdas 21 y 22 |
 | E-37 | 2026-12-01 a 02 | Figuras y medición de memoria; corrida definitiva | Modificada | **Aprobó la nueva corrida** y decidió esperar la GPU | Celdas 10, 11 y 13 |
-| E-38 | 2026-12-02 | Prueba evaluada en tres corridas y elección del modelo de borde | Modificada | Aprobó declarar el sesgo y la decisión sin usar la prueba | Celdas 14 y 19 |
+| E-38 | 2026-12-02 | Cifras que cambian entre corridas y elección del modelo de borde | Modificada | Decidió reportar solo la corrida entregada y elegir el modelo de borde sin usar la prueba | Celdas 14 y 19 |
+| E-39 | 2026-12-02 a 03 | Adaptación a la rúbrica v3.1 | Aceptada | **Trajo** el correo y las instrucciones del foro, y aprobó una corrida nueva | Celdas 0, 8, 10, 11, 18 y 19; informe y ficha |
+| E-40 | 2026-12-03 | Reproducción de la auditoría en el orden equivocado | Modificada | Ejecutó el cuaderno de auditoría y comprobó las cifras | Celda 11 y `auditoria_E37_vram.ipynb` |
 
 ### E-24
 
@@ -117,7 +119,7 @@ Nunca microdatos de SIVIGILA ni registros individuales; la serie semanal no est�
 | **Datos compartidos con la IA** | Ninguno nuevo |
 | **Decisión** | Aceptada |
 | **Justificación** | Garantiza que los datos son los mismos sin duplicar código, y deja la estructura de carpetas que piden `DataLoader` y `tf.data` |
-| **Cómo se verificó** | Las tres corridas reprodujeron 551 imágenes, la partición 383/83/85 y 551 huellas distintas |
+| **Cómo se verificó** | Todas las corridas reprodujeron 551 imágenes, la partición 383/83/85 y 551 huellas distintas |
 | **Evidencia de origen** | _(opcional en Aceptada)_ |
 
 ### E-26
@@ -136,7 +138,7 @@ Nunca microdatos de SIVIGILA ni registros individuales; la serie semanal no est�
 | **Datos compartidos con la IA** | Ninguno nuevo |
 | **Decisión** | Aceptada |
 | **Justificación** | Aísla la variable que se quiere medir (cómo llegan los datos) y evita un CUDA OOM por dos *frameworks* en la misma GPU |
-| **Cómo se verificó** | La celda 3 imprime que TensorFlow solo ve la CPU. En las tres corridas, PyTorch optimizado fue entre 2,1 y 2,3 veces más rápido que el base; tf.data optimizado fue inestable, y la lectura de la celda 6 lo explica |
+| **Cómo se verificó** | La celda 3 imprime que TensorFlow solo ve la CPU. En las cuatro corridas, PyTorch optimizado fue entre 2,1 y 2,3 veces más rápido que el base; tf.data optimizado fue inestable, y la lectura de la celda 6 lo explica |
 | **Evidencia de origen** | _(opcional en Aceptada)_ |
 
 ### E-27
@@ -155,7 +157,7 @@ Nunca microdatos de SIVIGILA ni registros individuales; la serie semanal no est�
 | **Datos compartidos con la IA** | Salidas de la celda 9 |
 | **Decisión** | Aceptada |
 | **Justificación** | Con la regla declarada gana «sin aumento» (F1 0,442 frente a 0,411); con el criterio de la mejor época habría ganado «con aumento» (0,568). **El equipo mantuvo la regla** y no la cambió después de ver el resultado, y el cuaderno declara el sesgo y su consecuencia: el modelo final sobreajusta (celda 13). CutMix no se adopta porque mezcla dos municipios en una escena que no existe |
-| **Cómo se verificó** | Las tres corridas dieron la misma decisión y las mismas cifras de F1 en la celda 9. La grilla 3 × 3 (celda 7) muestra que las escenas aumentadas siguen siendo verosímiles |
+| **Cómo se verificó** | Todas las corridas dieron la misma decisión y prácticamente las mismas cifras de F1 en la celda 9. La grilla 3 × 3 (celda 7) muestra que las escenas aumentadas siguen siendo verosímiles |
 | **Evidencia de origen** | _(opcional en Aceptada)_ |
 
 ### E-28
@@ -193,7 +195,7 @@ Nunca microdatos de SIVIGILA ni registros individuales; la serie semanal no est�
 | **Datos compartidos con la IA** | El registro completo del error en Colab |
 | **Decisión** | Modificada |
 | **Justificación** | Fallo de la IA. **Cesar Coy lo anticipó**: al revisar el código antes de ejecutarlo, le escribió a Sergio que la celda 8 «estaba como rara» y que la función `entrenar` podía generar errores. La celda 8 corrió sin error, porque el fallo solo aparece al reanudar, y la celda 13 lo confirmó. Corrección: cargar el checkpoint en la CPU (`map_location="cpu"`); `load_state_dict` copia los pesos a la GPU y los estados aleatorios quedan donde deben |
-| **Cómo se verificó** | La celda 13 reanuda desde la época 10, conserva el mejor modelo a través del corte y sigue hasta la parada temprana en la época 20 |
+| **Cómo se verificó** | La celda 13 reanuda desde la época 10, conserva el mejor modelo a través del corte y sigue hasta la parada temprana en la época 13 |
 | **Evidencia de origen** | `bitacora/fase3/E-29.jpg` (error de la celda 13). Del mensaje de Cesar a Sergio no se conservó captura; se registra igual, con la hora aproximada que recuerda el equipo |
 
 ### E-30
@@ -231,7 +233,7 @@ Nunca microdatos de SIVIGILA ni registros individuales; la serie semanal no est�
 | **Datos compartidos con la IA** | Ninguno nuevo |
 | **Decisión** | Aceptada |
 | **Justificación** | **Decisión del equipo:** los conteos de SIVIGILA son datos de salud (Ley 1581 de 2012) y no se guardan en Drive personal ni se publican; en la sesión temporal de Colab se borran al cerrar el entorno |
-| **Cómo se verificó** | La celda 1 leyó los archivos desde `/content/centinela_fase2/` en las tres corridas |
+| **Cómo se verificó** | La celda 1 leyó los archivos desde `/content/centinela_fase2/` en todas las corridas |
 | **Evidencia de origen** | _(opcional en Aceptada)_ |
 
 ### E-32
@@ -250,7 +252,7 @@ Nunca microdatos de SIVIGILA ni registros individuales; la serie semanal no est�
 | **Datos compartidos con la IA** | Ninguno nuevo |
 | **Decisión** | Aceptada |
 | **Justificación** | Copiar los pesos da una implementación equivalente que se puede verificar; otra red entrenada sería otro modelo. Se revisaron los tres puntos que el instructivo propone auditar: <ul><li>la IA no afirmó que `dynamo=True` fuera la única vía;</li><li>no propuso el exportador heredado;</li><li>el `.onnx` es un solo archivo, sin `.onnx.data` aparte.</li></ul> |
-| **Cómo se verificó** | Celda 18, corrida definitiva: Keras difiere de PyTorch en 5,3e-6 como máximo y ONNX en 1,7e-5. Todas las comparaciones pasan la tolerancia de 1e-4, la clase coincide en el 100 % de las imágenes y los tres archivos pesan entre 42,7 y 43,0 MB |
+| **Cómo se verificó** | Celda 18 de la corrida definitiva: Keras difiere de PyTorch en 5,2e-6 como máximo y ONNX en 1,2e-5; el `.onnx` tiene 44 inicializadores y ninguno con datos externos; copiados a una carpeta limpia, los tres formatos reproducen a PyTorch sobre 32 imágenes de validación (`np.allclose`, `atol=1e-4`) y la clase coincide en el 100 %. Los archivos pesan entre 42,7 y 43,0 MB |
 | **Evidencia de origen** | _(opcional en Aceptada)_ |
 
 ### E-33
@@ -288,7 +290,7 @@ Nunca microdatos de SIVIGILA ni registros individuales; la serie semanal no est�
 | **Datos compartidos con la IA** | Ninguno nuevo |
 | **Decisión** | Aceptada |
 | **Justificación** | **El equipo exigió** la persistencia en cada respuesta, por la retroalimentación de la Fase 2. La red recurrente no se lleva a la tableta: exportar LSTM, GRU o RNN a LiteRT es poco fiable, y la serie actualizada vive en el servidor |
-| **Cómo se verificó** | Celda 21: la API reproduce el error de la Fase 2 en las mismas 1.570 semanas de prueba (RMSE 3,081 frente a 2,977 de la persistencia), responde con un error 404 claro a peticiones inválidas y tarda 7,6 ms por petición |
+| **Cómo se verificó** | Celda 21: la API reproduce el error de la Fase 2 en las mismas 1.570 semanas de prueba (RMSE 3,081 frente a 2,977 de la persistencia), responde con un error 404 claro a peticiones inválidas y tarda 13,2 ms por petición |
 | **Evidencia de origen** | _(opcional en Aceptada)_ |
 
 ### E-35
@@ -353,19 +355,57 @@ Nunca microdatos de SIVIGILA ni registros individuales; la serie semanal no est�
 | Campo | Registro |
 | --- | --- |
 | **ID** | E-38 |
-| **Fecha y hora** | 2026-12-02 ≈ 16:50 |
+| **Fecha y hora** | 2026-12-02 ≈ 16:50 (lecturas de la corrida del 2 de diciembre) · 2026-12-03 ≈ 00:30 (decisión final) |
 | **Fase · paso** | F3 · Pasos 4 y 5 (evaluación en prueba y elección del modelo de borde) |
 | **Integrante que hizo la consulta** | Sergio Cardozo |
 | **Herramienta y modelo** | Claude (Anthropic) · Claude Opus 5.5 |
-| **Celda o *commit* afectado** | Celdas 14 y 19 (lecturas) |
-| **Objetivo de la consulta** | Escribir las lecturas finales con las cifras de la corrida definitiva |
-| **Indicación (resumen)** | Ajustar las lecturas a la corrida definitiva |
-| **Qué devolvió la IA** | Dos cosas que contradecían sus propios borradores: <ul><li>**El F1 macro de prueba pasó de 0,498 a 0,583** con el mismo código de entrenamiento: 3 de 10 alertas y 3 de 11 brotes, en lugar de 2 y 2. El borrador decía «una sola vez» y «nada de esta fase se eligió mirándola».</li><li>**Las dos versiones INT8 cambiaron la clase de 1 de las 85 imágenes**, y la latencia cambió entre corridas más que entre versiones. El borrador recomendaba la INT8 completa porque en la corrida anterior no cambiaba ninguna clase, y la sección 6 suponía que la cuantización acelera.</li></ul> |
-| **Datos compartidos con la IA** | El cuaderno ejecutado y el `.zip` de la corrida definitiva |
+| **Celda o *commit* afectado** | Celdas 14 y 19 (lecturas) e informe |
+| **Objetivo de la consulta** | Escribir las lecturas con las cifras de la corrida entregada |
+| **Indicación (resumen)** | Ajustar las lecturas a la corrida |
+| **Qué devolvió la IA** | Dos cosas que contradecían sus propios borradores: <ul><li>con el mismo código de entrenamiento, **el F1 macro de prueba cambió entre corridas** (0,498 el 1 de diciembre y 0,583 el 2), por la falta de determinismo de cuDNN; el borrador decía «una sola vez» y «nada de esta fase se eligió mirándola»;</li><li>en la corrida del 2 de diciembre, **las dos versiones INT8 cambiaron la clase de 1 de las 85 imágenes** y la latencia varió más entre corridas que entre versiones, mientras el borrador recomendaba la INT8 completa y la sección 6 suponía que la cuantización acelera.</li></ul> Propuso declarar en el informe el rango de las corridas |
+| **Datos compartidos con la IA** | Los cuadernos ejecutados y los `.zip` de las corridas |
 | **Decisión** | Modificada |
-| **Justificación** | La IA corrigió sus borradores y propuso declarar las dos cosas, y el equipo lo aprobó: <ul><li>La prueba se evaluó en tres corridas, que dieron 0,498, 0,498 y 0,583. La diferencia son dos escenas y viene de la falta de determinismo de cuDNN. La corrida que se entrega se fijó como definitiva antes de ejecutarla, no por su resultado, y se reporta el rango de 0,50 a 0,58.</li><li>Para campo se elige la INT8 de rango dinámico por razones que no dependen de la prueba: mismo tamaño, no necesita calibración y deja las activaciones en punto flotante. Su mejor F1 en esta prueba es una sola escena y **no se usa como argumento**.</li><li>No se afirma que el INT8 acelere: en la CPU x86 de Colab no lo hizo, y en un procesador ARM queda pendiente medirlo.</li></ul> |
-| **Cómo se verificó** | Contra las salidas de las tres corridas (celdas 12, 14 y 19) |
-| **Evidencia de origen** | `bitacora/fase3/E-38.jpg` |
+| **Justificación** | La rúbrica v3.1 (E-39) cuenta solo lo que ejecuta el cuaderno entregado. **El equipo decidió** que el informe y las lecturas reportan únicamente la corrida definitiva del 3 de diciembre (F1 macro 0,509), y que la variación entre corridas queda registrada aquí, no como cifra del informe. El modelo de campo se eligió sin usar la prueba: **LiteRT INT8 de rango dinámico**, porque pesa lo mismo que la completa, no depende de la calibración y deja las activaciones en punto flotante. Además, el cuaderno ya no supone que el INT8 acelera: lo mide |
+| **Cómo se verificó** | En la corrida definitiva, celda 19: las dos versiones INT8 quedan dentro de la tolerancia declarada (misma clase ≥ 95 %, caída de F1 ≤ 0,05), conservan el recall de brote (0,455) y son más lentas que la FP32 en la CPU de Colab (55,5 y 61,0 ms frente a 49,8 ms) |
+| **Evidencia de origen** | `bitacora/fase3/E-38.jpg` (salida de la celda 14 de la corrida del 2 de diciembre, con F1 0,583) |
+
+### E-39
+
+| Campo | Registro |
+| --- | --- |
+| **ID** | E-39 |
+| **Fecha y hora** | 2026-12-02 ≈ 23:45 (consulta) · 2026-12-03 ≈ 00:12 (corrida definitiva) |
+| **Fase · paso** | F3 · Todos los pasos (admisibilidad y rúbrica) |
+| **Integrante que hizo la consulta** | Sergio Cardozo, con Cesar Coy |
+| **Herramienta y modelo** | Claude (Anthropic) · Claude Opus 5.5 |
+| **Celda o *commit* afectado** | Celdas 0, 8, 10, 11, 18 y 19; informe (cuatro secciones) y ficha de despliegue responsable |
+| **Objetivo de la consulta** | Cumplir la rúbrica vigente antes de la entrega |
+| **Indicación (resumen)** | El equipo compartió el correo del docente, que pide seguir la rúbrica publicada, y las instrucciones del foro del video, y pidió revisarla a fondo |
+| **Qué devolvió la IA** | Que la rúbrica había pasado a la versión 3.1 (vigente desde el 1 de diciembre) y que al entregable le faltaban: <ul><li>la ficha de despliegue responsable con un umbral de confianza;</li><li>el recall de la clase de riesgo, el protocolo de latencia y la prueba de que la cuantización llega a las convoluciones;</li><li>la carga desde una carpeta limpia;</li><li>`scaler.is_enabled()` y la fracción de la VRAM;</li><li>la auditoría reproducida en celdas;</li><li>el informe en cuatro secciones.</li></ul> Como «cuenta lo que se ejecuta», propuso agregar todo al cuaderno y hacer una corrida nueva con «Reiniciar y ejecutar todo» |
+| **Datos compartidos con la IA** | El correo del docente, las capturas del foro y la transcripción de la clase del 26 de noviembre |
+| **Decisión** | Aceptada |
+| **Justificación** | **El equipo aprobó el plan** y repitió la corrida completa; el informe se reescribió en las cuatro secciones de la rúbrica, con la ficha como anexo |
+| **Cómo se verificó** | La corrida definitiva va del contador 1 al 23 sin errores y muestra cada elemento nuevo en su salida (celdas 0, 8, 10, 11, 18 y 19) |
+| **Evidencia de origen** | _(opcional en Aceptada)_ |
+
+### E-40
+
+| Campo | Registro |
+| --- | --- |
+| **ID** | E-40 |
+| **Fecha y hora** | 2026-12-03 ≈ 00:30 |
+| **Fase · paso** | F3 · Paso 4 (auditoría de la medición de memoria) |
+| **Integrante que hizo la consulta** | Sergio Cardozo |
+| **Herramienta y modelo** | Claude (Anthropic) · Claude Opus 5.5 |
+| **Celda o *commit* afectado** | Celda 11 y `notebooks/auditoria_E37_vram.ipynb` |
+| **Objetivo de la consulta** | Reproducir dentro del cuaderno el fallo auditado en E-37 |
+| **Indicación (resumen)** | Revisar la salida de la corrida definitiva |
+| **Qué devolvió la IA** | La celda 11 midió primero la versión corregida (búsqueda de cuDNN apagada) y después la de la IA (búsqueda activa), con el mismo lote de 256. Las dos dieron **5.713 MB**: la reproducción no mostró el fallo. La IA explicó la causa: PyTorch guarda en una caché el plan de cada convolución, y la caché no distingue si el plan salió de la búsqueda o de las heurísticas; como la versión corregida corrió primero, la de la IA encontró el plan guardado y no buscó |
+| **Datos compartidos con la IA** | El cuaderno ejecutado |
+| **Decisión** | Modificada |
+| **Justificación** | Fallo de la IA en el diseño de la reproducción: el orden de las mediciones anulaba la diferencia que se quería mostrar. Corrección: un cuaderno aparte, `auditoria_E37_vram.ipynb`, mide cada versión en un **proceso nuevo de Python**, con la caché vacía, para los mismos lotes (128, 256 y 512). La celda 11 conserva su salida y su lectura declara por qué no reprodujo el fallo |
+| **Cómo se verificó** | `auditoria_E37_vram.ipynb`, ejecutado con «Reiniciar y ejecutar todo» el 3 de diciembre: con la búsqueda activa (versión de la IA), los lotes de 128, 256 y 512 marcan 5.789, 9.302 y 14.201 MB; con la búsqueda apagada (corregida), 2.899, 5.688 y 11.270 MB, unos 22 MB por imagen como predice la cuenta. La reproducción muestra el fallo |
+| **Evidencia de origen** | `bitacora/fase3/E-40.jpg` (salida de la auditoría en la celda 11, con 5.713 MB en las dos versiones) |
 
 ## 4. Auditoría a la IA
 
@@ -376,25 +416,25 @@ Nunca microdatos de SIVIGILA ni registros individuales; la serie semanal no est�
 
 | Campo | Registro |
 | --- | --- |
-| **Entrada de la bitácora** | E-30 y E-37: la misma medición de memoria, mal diseñada dos veces |
+| **Entrada de la bitácora** | E-30 y E-37: la misma medición de memoria, mal diseñada dos veces (y E-40, el error en el diseño de su reproducción) |
 | **Contexto** | El criterio 2 de la rúbrica pide documentar el ahorro de VRAM de la precisión mixta y resolver un CUDA OOM con evidencia. Esas cifras van al informe |
 | **Qué dijo la IA** | **Primera corrida:** <ul><li>la precisión mixta ahorra solo un 4 % de la VRAM total;</li><li>en FP32 el CUDA OOM aparece con el lote de 512;</li><li>la acumulación de gradientes con el lote de 512 usa 9.314 MB.</li></ul> **Segunda corrida:** <ul><li>el lote de 256 en FP32 usa 9.327 MB;</li><li>el lote de 512 usa 14.250 MB;</li><li>el CUDA OOM aparece con el lote de 1.024.</li></ul> |
-| **Evidencia de origen** | `bitacora/fase3/E-30.jpg` y `E-37a.jpg` · cuadernos ejecutados de las tres corridas |
+| **Evidencia de origen** | `bitacora/fase3/E-30.jpg` y `E-37a.jpg` (salidas de la IA en las dos primeras corridas) · `notebooks/auditoria_E37_vram.ipynb` (reproducción) |
 | **Por qué estaba mal** | En ambas corridas la medición incluía memoria que no pertenece al entrenamiento: <ol><li>Varios miles de MB que la sesión retenía por el error anterior de la celda 11 (en la celda 10, 6.560 MB de memoria «estática» cuando el modelo ocupa unos 180). Python guarda el último error, y con él sus tensores en la GPU.</li><li>Los espacios de trabajo que cuDNN reserva mientras prueba algoritmos la primera vez que ve cada tamaño de lote.</li></ol> Ninguna de las dos depende del modelo ni de la precisión, y las dos cambian según lo que la sesión haya hecho antes. Las cifras parecían razonables, pero no eran comparables entre sí |
 | **Cómo se detectó** | Por inconsistencias con la teoría y entre las propias cifras: <ul><li>el 4 % contradice que la precisión mixta reduzca a la mitad las activaciones, que son la mayor parte de la memoria;</li><li>un lote de 256 no puede ocupar 9.327 MB solo y 5.757 MB dentro de la acumulación.</li></ul> |
 | **Corrección aplicada** | <ul><li>**Celda 10:** mide cada componente por diferencia, después de un calentamiento, y reporta aparte la memoria previa de la sesión.</li><li>**Celdas 10 y 11:** sueltan el error retenido antes de medir.</li><li>**Celda 11:** apaga la búsqueda de cuDNN mientras mide y la restablece al final.</li></ul> |
-| **Reproducción** | Las tres corridas del cuaderno, con el mismo modelo y la misma GPU (tabla siguiente). La comprobación independiente es aritmética: la celda 10 mide 726 MB de activaciones para 32 imágenes, unos 22,7 MB por imagen, así que un lote de *n* imágenes debería ocupar del orden de 22 × *n* MB |
-| **Resultado de la medición** | Solo la corrida definitiva sigue la proporción (unos 22 MB por imagen) y tiene un lote de 256 igual solo y dentro de la acumulación. Ahí el ahorro de la precisión mixta es de 34 % en total y de 44 % en activaciones. Con la medición limpia, la cuenta explica por qué el recálculo de activaciones solo no alcanza con el lote de 1.024: un único tensor de la entrada de la red ocupa 3,06 GiB, exactamente la reserva que falló |
+| **Reproducción** | `notebooks/auditoria_E37_vram.ipynb`: una celda ejecuta la versión de la IA (búsqueda de cuDNN activa) y otra la corregida (búsqueda apagada), con la **misma medición** (pico de VRAM de un paso de la ResNet-18 completa en FP32 con lotes de 128, 256 y 512), cada una en un proceso nuevo para que la caché de planes de PyTorch no esconda la diferencia (E-40). La comprobación independiente es aritmética: la celda 10 del cuaderno principal mide 726 MB de activaciones para 32 imágenes, unos 22,7 MB por imagen, así que un lote de *n* imágenes debería ocupar del orden de 22 × *n* MB |
+| **Resultado de la medición** | La versión de la IA suma de 2.890 a 3.614 MB que no son del entrenamiento: con ella, el lote de 512 parece ocupar el 95 % de la T4. La corregida sigue la proporción (22,0 a 22,6 MB por imagen) y coincide con la celda 11 de la corrida definitiva (2.912, 5.713 y 11.319 MB), donde el lote de 256 mide lo mismo solo y dentro de la acumulación. Con la medición limpia, el ahorro de la precisión mixta es de 34 % en total y de 44 % en activaciones. Con la medición limpia, la cuenta explica por qué el recálculo de activaciones solo no alcanza con el lote de 1.024: un único tensor de la entrada de la red ocupa 3,06 GiB, exactamente la reserva que falló |
 | **Lección** | Medir memoria en una GPU compartida por una sesión interactiva exige aislar lo que se mide. Una cifra de la IA que «parece razonable» no basta: hay que contrastarla con la teoría y con otra cifra del mismo experimento. El equipo ahora acompaña cada medición de memoria con la memoria previa de la sesión y con una comprobación de proporcionalidad |
 
-| Medición (MB) | 1.ª corrida (1 dic, tarde) | 2.ª corrida (1 dic, noche) | Definitiva (2 dic) | Esperado (≈ 22 MB por imagen) |
-| --- | --- | --- | --- | --- |
-| Memoria ocupada antes de medir (celda 11) | ≈ 7.200 (`nvidia-smi` al repetir la celda 0) | 16 | 16 | 0 |
-| FP32 · lote 128 | 9.269 | 5.800 | 2.912 | ≈ 2.800 |
-| FP32 · lote 256 | 12.070 | 9.327 | 5.713 | ≈ 5.600 |
-| FP32 · lote 512 | OOM | 14.250 | 11.319 | ≈ 11.300 |
-| Acumulación (4 sublotes) | 9.314 (sublotes de 128) | 5.757 (sublotes de 256) | 5.757 (sublotes de 256) | igual al sublote |
-| Ahorro total de la precisión mixta (celda 10) | 4 % | 34 % | 34 % | < 50 % |
+| Medición (MB) | 1.ª corrida (1 dic, tarde) | 2.ª corrida (1 dic, noche) | Auditoría · versión de la IA | Auditoría · corregida | Definitiva (3 dic) | Esperado (≈ 22 MB por imagen) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Memoria ocupada antes de medir | ≈ 7.200 (`nvidia-smi` al repetir la celda 0) | 16 | 0 (proceso nuevo) | 0 (proceso nuevo) | 16 | 0 |
+| FP32 · lote 128 | 9.269 | 5.800 | 5.789 | 2.899 | 2.912 | ≈ 2.816 |
+| FP32 · lote 256 | 12.070 | 9.327 | 9.302 | 5.688 | 5.713 | ≈ 5.632 |
+| FP32 · lote 512 | OOM | 14.250 | 14.201 | 11.270 | 11.319 | ≈ 11.264 |
+| Acumulación (4 sublotes) | 9.314 (sublotes de 128) | 5.757 (sublotes de 256) | — | — | 5.757 (sublotes de 256) | igual al sublote |
+| Ahorro total de la precisión mixta (celda 10) | 4 % | 34 % | — | — | 34 % | < 50 % |
 
 **Auditoría complementaria (E-29, detectada por el equipo).** La primera versión de la función `entrenar` cargaba el checkpoint en la GPU y la reanudación fallaba (`TypeError: RNG state must be a torch.ByteTensor`). Cesar Coy lo anticipó al revisar el código, antes de que fallara. Se corrigió con `map_location="cpu"`. La celda 13 demuestra la reanudación: corta en la época 12, reanuda desde la 10 y conserva el mejor modelo a través del corte.
 
@@ -413,7 +453,8 @@ Todas están en `bitacora/fase3/`: capturas que el equipo tomó del chat con Cla
 | `E-36.jpg` | La respuesta de la IA que identifica el `.zip` equivocado por su huella (1 dic) | E-36 |
 | `E-37a.jpg` | La salida de la celda 11 de la segunda corrida: el lote de 256 con 9.327 MB (1 dic) | E-37 |
 | `E-37b.jpg` | El mensaje de Colab «No hay backend disponible con GPU» (2 dic) | E-37 |
-| `E-38.jpg` | La salida de la celda 14 de la corrida definitiva (F1 0,583) y la lectura que declara el sesgo (2 dic) | E-38 |
+| `E-38.jpg` | La salida de la celda 14 de la corrida del 2 de diciembre (F1 0,583) y la lectura que declara el sesgo (2 dic) | E-38 |
+| `E-40.jpg` | La salida de la auditoría en la celda 11 de la corrida definitiva: 5.713 MB en las dos versiones (3 dic) | E-40 |
 
 *Horas en hora de Colombia. Las marcadas con «≈» son aproximadas: se reconstruyeron a partir de la hora de los archivos de trabajo de cada sesión y de la fecha que imprime la celda 0 en cada corrida.*
 
