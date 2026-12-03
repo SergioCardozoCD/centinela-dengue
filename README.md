@@ -110,4 +110,4 @@ Los casos de SIVIGILA son datos de salud (Ley 1581 de 2012, art. 5). Este reposi
 
 ## Uso de IA
 
-El equipo usó Claude (Anthropic) como asistente de programación y redacción, bajo su dirección, y lo documenta en `bitacora/bitacora-ia.md` (Fase 1) `bitacora/bitacora-ia-fase2.md` (Fase 2) y `bitacora/bitacora-ia-fase3.md` (Fase 3), según la plantilla del curso. El identificador de cada entrada aparece en el código que cambió: como comentario `# E-n` en la Fase 1 y al final del comentario inicial de cada celda en las fases 2 y 3.
+El equipo usó Claude (Anthropic) como asistente de programación y redacción, bajo su dirección, y lo documenta en `bitacora/bitacora-ia.md` (Fase 1), `bitacora/bitacora-ia-fase2.md` (Fase 2) y `bitacora/bitacora-ia-fase3.md` (Fase 3), según la plantilla del curso. El identificador de cada entrada aparece en el código que cambió: como comentario `# E-n` en la Fase 1 y al final del comentario inicial de cada celda en las fases 2 y 3.
