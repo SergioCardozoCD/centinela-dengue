@@ -1,0 +1,3 @@
+conjunto,umbral,escenas_remitidas,riesgo_reconocido_sin_umbral,riesgo_cubierto_con_umbral
+validación (elige),0.7,25%,21%,63%
+prueba (informa),0.7,27%,33%,67%

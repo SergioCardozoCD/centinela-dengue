@@ -1,0 +1,4 @@
+versión,convoluciones,filtros_int8,filtros_float32,entrada,escala_y_punto_cero
+fp32,20,0,20,"float32 [1, 224, 224, 3]","(0.0, 0.0)"
+dinamica,20,20,0,"float32 [1, 224, 224, 3]","(0.0, 0.0)"
+completa,20,20,0,"float32 [1, 224, 224, 3]","(0.0, 0.0)"

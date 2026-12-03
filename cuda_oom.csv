@@ -1,0 +1,9 @@
+lote,configuración,vram_pico_mb
+128,FP32,2912
+256,FP32,5713
+512,FP32,11319
+1024,FP32,OOM
+1024,Solución 1 · precisión mixta,12496
+1024,Solución 2 · recálculo de activaciones,OOM
+1024,Solución 3 · acumulación (4 sublotes),5757
+1024,Soluciones 1 + 2,7698

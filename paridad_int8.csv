@@ -1,0 +1,3 @@
+versión,error_max_logits,misma_clase,dif_f1_macro,dentro_de_tolerancia
+dinamica,0.380,98.8%,0.011,True
+completa,0.463,97.6%,0.0,True

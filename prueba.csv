@@ -1,0 +1,6 @@
+modelo,exactitud,f1_macro,exactitud_balanceada
+ResNet-18 · todo (Fase 3),0.776,0.509,0.497
+Persistencia de la zona (serie),0.941,0.854,0.864
+Solo el municipio,0.518,0.453,0.571
+CNN ResNet50 · extracción de rasgos (Fase 2),0.482,0.392,0.474
+Clase mayoritaria,0.753,0.286,0.333
